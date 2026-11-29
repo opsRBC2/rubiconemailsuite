@@ -1,50 +1,179 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Privacy Policy — Rubicon Email Suite</title>
+<title>Privacy Policy - Rubicon Email Suite</title>
+<meta name="description" content="How Rubicon Email Suite handles your data: local-first storage, encrypted credentials, and no analytics or telemetry.">
 <meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#f9f8f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14120f" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/svg+xml" href="media/favicon.svg">
+<link rel="apple-touch-icon" href="media/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<script>
+(() => {
+  try {
+    const saved = localStorage.getItem('rbc-site-theme');
+    const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  } catch (e) {}
+})();
+</script>
 <style>
-  :root{--bg:#050807;--line:#1d3325;--green:#2fe06b;--green-bright:#4dff8a;--txt:#e8f5ec;--soft:#9fb8a8;--faint:#5f7a68;--mono:ui-monospace,'Cascadia Code','JetBrains Mono',monospace}
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{background:var(--bg);color:var(--txt);font-family:var(--mono);font-size:14px;line-height:1.8;-webkit-font-smoothing:antialiased}
-  a{color:var(--green-bright);text-decoration:none}
-  .wrap{max-width:760px;margin:0 auto;padding:0 24px}
-  nav{border-bottom:1px solid var(--line);padding:18px 0}
-  nav a{color:var(--green);font-size:13px;letter-spacing:2px;font-weight:700}
-  main{padding:52px 0 72px}
-  h1{font-size:24px;margin-bottom:6px}
-  .kick{color:var(--green);font-size:12px;letter-spacing:2px;margin-bottom:14px}
-  .upd{color:var(--faint);font-size:11px;margin-bottom:30px}
-  h2{font-size:14px;color:var(--green-bright);margin:26px 0 8px;letter-spacing:1px}
-  p{color:var(--soft);font-size:13px;margin-bottom:10px}
-  footer{border-top:1px solid var(--line);padding:20px 0;color:var(--faint);font-size:11px}
+  :root {
+    --bg:#f9f8f6; --bg-tint:#f4f0ea; --surface:#ffffff; --surface-2:#f3efe9;
+    --ink:#1c1917; --ink-2:#413b34; --muted:#786f64; --faint:#a29a8e;
+    --line:#e7e0d6; --line-2:#d8cfc2;
+    --accent:#a85b45; --accent-2:#c07a60; --accent-soft:#f8eae3; --accent-line:#e7c7b8;
+    --sage:#4d7a55; --sage-soft:#eaf2e6;
+    --shadow-sm:0 6px 18px rgba(66,48,32,.07);
+    --sans:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;
+    --mono:'JetBrains Mono','Cascadia Code',ui-monospace,monospace;
+  }
+  html[data-theme='dark'] {
+    --bg:#14120f; --bg-tint:#1a1713; --surface:#1c1915; --surface-2:#221e19;
+    --ink:#f4f0e9; --ink-2:#d8d0c4; --muted:#a79c8d; --faint:#7d7367;
+    --line:#312b24; --line-2:#3d362d;
+    --accent:#e0987c; --accent-2:#eab49c; --accent-soft:#2b211b; --accent-line:#4d372c;
+    --sage:#8fbd93; --sage-soft:#1e2a1d;
+    --shadow-sm:0 6px 18px rgba(0,0,0,.35);
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body {
+    background:var(--bg); color:var(--ink); font-family:var(--sans); font-size:16px;
+    line-height:1.7; -webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(60% 40% at 12% -8%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 70%),
+      radial-gradient(50% 36% at 96% 4%, color-mix(in srgb, var(--sage) 8%, transparent), transparent 70%);
+    background-repeat:no-repeat;
+  }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { color:var(--accent-2); }
+  .wrap { width:min(820px, calc(100% - 48px)); margin:0 auto; }
+  .nav { border-bottom:1px solid var(--line); background:color-mix(in srgb, var(--bg) 86%, transparent);
+    backdrop-filter:blur(14px); position:sticky; top:0; z-index:10; }
+  .nav-in { display:flex; align-items:center; gap:18px; height:70px; }
+  .brand { display:flex; align-items:center; gap:11px; margin-right:auto; color:var(--ink); }
+  .brand-mark { width:40px; height:40px; border-radius:11px; background:#fff; border:1px solid var(--line-2);
+    display:grid; place-items:center; box-shadow:var(--shadow-sm); flex:none; }
+  .brand-mark img { width:32px; height:32px; display:block; }
+  .brand-word { font-size:19px; font-weight:800; letter-spacing:2.4px; line-height:1; }
+  .brand-word small { display:block; font-family:var(--mono); font-size:8.5px; font-weight:600;
+    letter-spacing:2.6px; color:var(--muted); margin-top:5px; }
+  .back { font-family:var(--mono); font-size:11px; letter-spacing:1.4px; text-transform:uppercase; color:var(--muted); }
+  .back:hover { color:var(--accent); }
+  main { padding:64px 0 80px; }
+  .kick { font-family:var(--mono); font-size:11px; font-weight:600; letter-spacing:2.2px;
+    text-transform:uppercase; color:var(--accent); display:inline-flex; align-items:center; gap:8px; }
+  .kick::before { content:''; width:22px; height:1px; background:var(--accent); display:inline-block; }
+  h1 { font-size:clamp(30px, 5vw, 44px); letter-spacing:-1.2px; line-height:1.1; margin:14px 0 10px; }
+  .upd { font-family:var(--mono); font-size:11px; letter-spacing:.6px; color:var(--faint); margin-bottom:34px; }
+  .lede { color:var(--muted); font-size:16px; max-width:640px; margin-bottom:34px; }
+  section { border-top:1px solid var(--line); padding:26px 0 4px; }
+  h2 { font-family:var(--mono); font-size:12px; font-weight:700; letter-spacing:1.6px;
+    text-transform:uppercase; color:var(--ink); margin-bottom:10px; }
+  h2 span { color:var(--accent); margin-right:8px; }
+  p { color:var(--muted); font-size:14.5px; margin-bottom:12px; }
+  p strong { color:var(--ink-2); font-weight:600; }
+  ul { margin:0 0 14px 18px; color:var(--muted); font-size:14.5px; }
+  li { margin-bottom:6px; }
+  .note { background:var(--accent-soft); border:1px solid var(--accent-line); border-radius:12px;
+    padding:16px 18px; color:var(--ink-2); font-size:14px; margin:26px 0 8px; }
+  footer { border-top:1px solid var(--line); padding:26px 0 40px; color:var(--faint); font-size:12px; }
+  .foot-in { display:flex; flex-wrap:wrap; gap:14px 24px; align-items:center; justify-content:space-between; }
+  .foot-links { display:flex; gap:18px; }
+  .foot-links a { color:var(--muted); }
+  .foot-links a:hover { color:var(--accent); }
+  @media (max-width:560px) {
+    .wrap { width:calc(100% - 32px); }
+    main { padding:44px 0 60px; }
+    .back { display:none; }
+  }
 </style>
 </head>
 <body>
-<nav><div class="wrap"><a href="index.html">&larr; RUBICON EMAIL SUITE</a></div></nav>
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html" aria-label="Rubicon Email Suite home">
+      <span class="brand-mark"><img src="media/favicon.svg" alt="" width="32" height="32"></span>
+      <span class="brand-word">RUBICON<small>EMAIL SUITE</small></span>
+    </a>
+    <a class="back" href="index.html">&larr; Back to site</a>
+  </div>
+</nav>
+
 <main class="wrap">
-  <div class="kick">// legal</div>
+  <span class="kick">Legal</span>
   <h1>Privacy Policy</h1>
-  <p class="upd">Last updated: November 2026</p>
+  <p class="upd">Last updated: 28 November 2026 &middot; applies to Rubicon Email Suite v1.0.0</p>
+  <p class="lede">Rubicon runs on your machine. Your lists, letters, credentials and delivery logs stay in a local
+    encrypted database. We do not run analytics, telemetry or tracking on the app.</p>
 
-  <h2>1. Your Data Stays Yours</h2>
-  <p>Rubicon Email Suite is self-hosted. Your lists, campaigns, credentials, and logs live on your machine in an encrypted local database. They never reach us.</p>
+  <section>
+    <h2><span>01</span> What stays on your machine</h2>
+    <p>Contacts, campaigns, templates, attachments, sender accounts and delivery logs are stored in the app's local
+      SQLite database. SMTP passwords, API keys and tokens are encrypted at rest with <strong>AES-256-GCM</strong>.
+      Deleting the app's data folder removes them; there is no cloud copy to clean up.</p>
+  </section>
 
-  <h2>2. What We Collect</h2>
-  <p>Your license key and a machine identifier — checked on activation and periodically to keep your key valid. Whatever you send us when you ask for support. That's all.</p>
+  <section>
+    <h2><span>02</span> What leaves your machine</h2>
+    <ul>
+      <li><strong>Your mail providers</strong> - when you send, messages and envelope data go to the SMTP server,
+        API or recipient MX you configured, under that provider's policy.</li>
+      <li><strong>Your AI provider</strong> - when you use Rubicon AI, the prompt, the relevant letter content and
+        a summary of live sender state are sent to the AI endpoint and key you configure in Settings. Ollama or a
+        local endpoint keeps even that on your network.</li>
+      <li><strong>Us</strong> - only what you choose to send over WhatsApp, Telegram or email for keys and support.</li>
+    </ul>
+  </section>
 
-  <h2>3. What We Never Do</h2>
-  <p>No analytics, no telemetry, no tracking. We never see your contacts, your emails, or your credentials. Nothing is sold or shared — there is nothing to sell.</p>
+  <section>
+    <h2><span>03</span> What we collect</h2>
+    <p>No analytics, no telemetry, no advertising IDs, no contact or content access. If you activate a licensed
+      build, the licence service receives your key and a machine identifier so the key can be validated and
+      reissued. Support conversations remain in the channel you used.</p>
+  </section>
 
-  <h2>4. Your Providers</h2>
-  <p>When you connect a send engine — SMTP, Graph, Gmail API, SES, others — data flows between your machine and that provider under their policies. We're not part of that.</p>
+  <section>
+    <h2><span>04</span> This website</h2>
+    <p>The site sets no advertising or analytics cookies. Your light/dark choice is kept in your browser's local
+      storage. Standard server logs from the host may record IP address, browser and request time for security and
+      troubleshooting.</p>
+  </section>
 
-  <h2>5. Contact</h2>
-  <p><a href="https://wa.me/19142244119">WhatsApp</a> or <a href="https://t.me/fuckmonad">Telegram</a>.</p>
+  <section>
+    <h2><span>05</span> Your providers, your responsibility</h2>
+    <p>Each send engine, mailbox provider and AI model has its own terms and retention rules. Keep your recipient
+      lists lawful and consented, and review the provider you route through. We are not part of that exchange.</p>
+  </section>
+
+  <section>
+    <h2><span>06</span> Retention and deletion</h2>
+    <p>Local data lives until you delete it. Uninstalling or removing the data folder is the deletion. Support
+      messages are kept only as long as needed to resolve the request. Ask us to remove them at any time.</p>
+  </section>
+
+  <section>
+    <h2><span>07</span> Contact</h2>
+    <p>Privacy questions: <a href="https://wa.me/19142244119?text=Hi%20%E2%80%94%20a%20privacy%20question%20about%20Rubicon%20Email%20Suite." target="_blank" rel="noopener">WhatsApp</a>
+      or <a href="https://t.me/fuckmonad" target="_blank" rel="noopener">Telegram @fuckmonad</a>.</p>
+  </section>
+
+  <p class="note">Short version: your data stays with you, your providers see what you send them, and the only
+    thing we ask for is a licence key and a way to reply to you.</p>
 </main>
-<footer><div class="wrap">&copy; 2026 Rubicon Email Suite. All rights reserved.</div></footer>
+
+<footer>
+  <div class="wrap foot-in">
+    <span>&copy; <span id="year">2026</span> Rubicon Email Suite. All rights reserved.</span>
+    <span class="foot-links"><a href="terms.html">Terms of Service</a><a href="index.html">Home</a></span>
+  </div>
+</footer>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>
